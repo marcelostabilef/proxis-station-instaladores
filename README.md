@@ -2,47 +2,42 @@
 
 Somente instaladores. O código-fonte não é publicado aqui.
 
-Baixe na aba **Releases**. A mais recente é a **2.2.0**.
+Baixe na aba **Releases**. Cada versão do servidor tem uma release (`v<versão>`), e o cliente de cada marca tem a sua (`cliente-<marca>-v<versão>`). Todas trazem um `SHA256SUMS` para conferir os arquivos.
+
+## Servidor — release `v2.5.85`
 
 | Arquivo | Para quê |
 |---|---|
-| `ProxisStation-Servidor-2.2.0-Setup.exe` | Servidor Windows que **convive** com o stream163-vms na mesma máquina |
-| `proxis-station-server_2.1.0_amd64.deb` | Servidor Linux que **convive** com o gmp-vms 1.x (Ubuntu 24.04 e 26.04) |
-| `gmp-vms-server_2.1.0_amd64.deb` | Servidor Linux GMP VMS que **substitui** o gmp-vms (atualiza) — Ubuntu 22.04, 24.04 e 26.04 |
-| `GMP.VMS_2.0.0_x64-setup.exe` | Cliente GMP VMS para Windows 10/11 (64 bits) |
-| `SHA256SUMS` | Somas para conferir os arquivos |
+| `proxis-station-server_2.5.85_amd64.deb` | Servidor Linux (Ubuntu 22.04, 24.04 e 26.04). Atualiza o 2.4.x mantendo dados, configuração e porta. |
+| `SHA256SUMS` | Soma para conferir o arquivo |
 
-## Servidor Windows
-
-Execute `ProxisStation-Servidor-2.2.0-Setup.exe` como administrador. Serviço `ProxisStation`, programa em `C:\Program Files\Proxis Station`, dados em `C:\ProgramData\ProxisStation`.
-
-A instalação pergunta a porta: **Porta padrão (8080)** ou **Personalizar a porta**. Com a 8080 ocupada (por exemplo, pelo stream163-vms), sugere a primeira livre. Instalação silenciosa:
-
-```
-ProxisStation-Servidor-2.2.0-Setup.exe /S /PORTA=8081
-```
-
-## Servidor Linux
-
-- **Máquina que já tem o gmp-vms e ele deve continuar rodando:** `proxis-station-server`. Com a 8080 ocupada, sugere a 8081.
-- **Máquina nova, ou trocar o gmp-vms pela 2.x:** `gmp-vms-server`. Usa o banco do gmp-vms existente.
+O servidor é o mesmo para todas as marcas. O servidor Windows 2.5.85 ainda não foi publicado; os anteriores estão nas releases antigas.
 
 ```bash
-sudo apt install ./proxis-station-server_2.1.0_amd64.deb
+sudo NEEDRESTART_SUSPEND=1 apt install ./proxis-station-server_2.5.85_amd64.deb
 ```
 
-A instalação pergunta a porta. Trocar depois: `sudo dpkg-reconfigure proxis-station-server`.
+A subida depois de atualizar leva cerca de 80 s até `bancos abertos` no log (`journalctl -u proxis-station -f`). A porta é mantida; trocar depois: `sudo dpkg-reconfigure proxis-station-server`.
 
 Instalação sem tela com porta definida:
 
 ```bash
 echo "proxis-station-server proxis-station-server/porta_modo select Personalizar a porta" | sudo debconf-set-selections
 echo "proxis-station-server proxis-station-server/porta string 8081" | sudo debconf-set-selections
-sudo DEBIAN_FRONTEND=noninteractive apt install -y ./proxis-station-server_2.1.0_amd64.deb
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./proxis-station-server_2.5.85_amd64.deb
 ```
 
-Para o `gmp-vms-server`, troque o nome do pacote nos comandos.
+## Clientes Windows 10/11 (64 bits) — um por marca
 
-## Cliente (Windows)
+| Marca | Release | Instalador |
+|---|---|---|
+| JCM | `cliente-jcm-v2.5.85` | `JCM VMS_2.5.85_x64-setup.exe` |
+| Delmoro | `cliente-delmoro-v2.5.85` | `Delmoro VMS_2.5.85_x64-setup.exe` |
+| Bertuol | `cliente-bertuol-v2.5.85` | `Bertuol VMS_2.5.85_x64-setup.exe` |
+| Campo Rural | `cliente-camporural-v2.5.85` | `Campo Rural VMS_2.5.85_x64-setup.exe` |
+| VF Gomes | `cliente-vfgomes-v2.5.85` | `VF Gomes VMS_2.5.85_x64-setup.exe` |
+| Flamboyan | `cliente-flamboyan-v2.5.85` | `Flamboyan VMS_2.5.85_x64-setup.exe` |
 
-Execute `GMP.VMS_2.0.0_x64-setup.exe` e adicione o servidor como `IP:porta`.
+Execute o instalador (instala para todos os usuários do computador) e adicione o servidor como `IP:porta`. O cliente 2.5.85 conversa com servidores 2.4.3 ou mais novos; nas versões antigas, as telas novas mostram "Indisponível neste servidor".
+
+As releases anteriores (até a `v2.4.3`) continuam disponíveis com os instaladores daquela época.
