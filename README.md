@@ -31,12 +31,12 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y ./proxis-station-server_2.5.8
 
 | Marca | Release | Instalador |
 |---|---|---|
-| JCM | `cliente-jcm-v2.5.85` | `JCM VMS_2.5.85_x64-setup.exe` |
-| Delmoro | `cliente-delmoro-v2.5.85` | `Delmoro VMS_2.5.85_x64-setup.exe` |
-| Bertuol | `cliente-bertuol-v2.5.85` | `Bertuol VMS_2.5.85_x64-setup.exe` |
-| Campo Rural | `cliente-camporural-v2.5.85` | `Campo Rural VMS_2.5.85_x64-setup.exe` |
-| VF Gomes | `cliente-vfgomes-v2.5.85` | `VF Gomes VMS_2.5.85_x64-setup.exe` |
-| Flamboyan | `cliente-flamboyan-v2.5.85` | `Flamboyan VMS_2.5.85_x64-setup.exe` |
+| JCM | `cliente-jcm-v2.5.85` | `JCM.VMS_2.5.85_x64-setup.exe` |
+| Delmoro | `cliente-delmoro-v2.5.85` | `Delmoro.VMS_2.5.85_x64-setup.exe` |
+| Bertuol | `cliente-bertuol-v2.5.85` | `Bertuol.VMS_2.5.85_x64-setup.exe` |
+| Campo Rural | `cliente-camporural-v2.5.85` | `Campo.Rural.VMS_2.5.85_x64-setup.exe` |
+| VF Gomes | `cliente-vfgomes-v2.5.85` | `VF.Gomes.VMS_2.5.85_x64-setup.exe` |
+| Flamboyan | `cliente-flamboyan-v2.5.85` | `Flamboyan.VMS_2.5.85_x64-setup.exe` |
 
 Execute o instalador (instala para todos os usuários do computador) e adicione o servidor como `IP:porta`. O cliente 2.5.85 conversa com servidores 2.4.3 ou mais novos; nas versões antigas, as telas novas mostram "Indisponível neste servidor".
 
