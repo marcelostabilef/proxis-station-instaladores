@@ -48,6 +48,9 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y ./proxis-station-server_2.5.8
 | Campo Rural | `cliente-camporural-v2.5.85` | `Campo.Rural.VMS_2.5.85_x64-setup.exe` |
 | VF Gomes | `cliente-vfgomes-v2.5.85` | `VF.Gomes.VMS_2.5.85_x64-setup.exe` |
 | Flamboyan | `cliente-flamboyan-v2.5.85` | `Flamboyan.VMS_2.5.85_x64-setup.exe` |
+| Alphaville | `cliente-alphaville-v2.5.85` | `Alphaville.VMS_2.5.85_x64-setup.exe` |
+| GMP | `cliente-gmp-v2.5.85` | `GMP.VMS_2.5.85_x64-setup.exe` |
+| Proxis Station (SAFEPROXIS) | `cliente-proxis-v2.5.85` | `Proxis.Station_2.5.85_x64-setup.exe` |
 
 Execute o instalador (instala para todos os usuários do computador) e adicione o servidor como `IP:porta`. O cliente 2.5.85 conversa com servidores 2.4.3 ou mais novos; nas versões antigas, as telas novas mostram "Indisponível neste servidor".
 
