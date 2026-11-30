@@ -8,10 +8,21 @@ Baixe na aba **Releases**. Cada versão do servidor tem uma release (`v<versão>
 
 | Arquivo | Para quê |
 |---|---|
+| `ProxisStation-Servidor-2.5.85-Setup.exe` | Servidor Windows (Windows 10/11 e Server 2019/2022, 64 bits). Convive com o stream163-vms na mesma máquina. |
 | `proxis-station-server_2.5.85_amd64.deb` | Servidor Linux (Ubuntu 22.04, 24.04 e 26.04). Atualiza o 2.4.x mantendo dados, configuração e porta. |
-| `SHA256SUMS` | Soma para conferir o arquivo |
+| `SHA256SUMS` | Somas para conferir os arquivos |
 
-O servidor é o mesmo para todas as marcas. O servidor Windows 2.5.85 ainda não foi publicado; os anteriores estão nas releases antigas.
+O servidor é o mesmo para todas as marcas.
+
+### Windows
+
+Execute `ProxisStation-Servidor-2.5.85-Setup.exe` como administrador. Serviço `ProxisStation`, programa em `C:\Program Files\Proxis Station`, dados em `C:\ProgramData\ProxisStation`. A atualização faz backup antes de trocar o programa e mantém dados e porta. A instalação pergunta a porta: **Porta padrão (8080)** ou **Personalizar a porta**; com a 8080 ocupada, sugere a primeira livre. Instalação silenciosa:
+
+```
+ProxisStation-Servidor-2.5.85-Setup.exe /S /PORTA=8081
+```
+
+### Linux
 
 ```bash
 sudo NEEDRESTART_SUSPEND=1 apt install ./proxis-station-server_2.5.85_amd64.deb
