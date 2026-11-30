@@ -8,7 +8,7 @@ Baixe na aba **Releases**. Cada versão do servidor tem uma release (`v<versão>
 
 | Arquivo | Para quê |
 |---|---|
-| `ProxisStation-Servidor-2.5.85-Setup.exe` | Servidor Windows (Windows 10/11 e Server 2019/2022, 64 bits). Convive com o stream163-vms na mesma máquina. |
+| `ProxisStation-Servidor-2.5.85-Setup.exe` | Servidor Windows (Windows 10/11 e Windows Server 2022, 64 bits). Convive com o stream163-vms na mesma máquina. |
 | `proxis-station-server_2.5.85_amd64.deb` | Servidor Linux (Ubuntu 22.04, 24.04 e 26.04). Atualiza o 2.4.x mantendo dados, configuração e porta. |
 | `SHA256SUMS` | Somas para conferir os arquivos |
 
